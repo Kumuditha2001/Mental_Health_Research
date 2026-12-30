@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Research - Video Consultation</title>
+    <!-- Load Agora RTC Web SDK from CDN -->
+    <!-- Using the latest stable release URL -->
+    <script src="https://download.agora.io/sdk/release/AgoraRTC_N-4.20.1.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #f5f7fa;
+        }
+        #root {
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+        // Verify SDK is loaded before React tries to use it
+        if (typeof AgoraRTC === 'undefined') {
+            console.error('❌ CRITICAL: Agora SDK failed to load!');
+            document.body.innerHTML = '<div style="padding: 20px; color: red; font-size: 18px;"><strong>Error:</strong> Agora SDK failed to load. Please refresh the page.</div>';
+        } else {
+            console.log('✓ Agora SDK loaded successfully');
+            console.log('   SDK Version:', AgoraRTC.VERSION);
+        }
+    </script>
+</body>
+</html>

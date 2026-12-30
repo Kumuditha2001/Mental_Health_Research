@@ -1,0 +1,650 @@
+{
+  "info": {
+    "name": "Health Research - Patient Routes API",
+    "description": "Complete Patient Management API Testing Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "1. Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\",\n  \"confirm_password\": \"password123\",\n  \"phone\": \"+1234567890\",\n  \"date_of_birth\": \"1990-01-15\",\n  \"gender\": \"Male\",\n  \"address\": \"123 Main Street, New York, NY 10001\",\n  \"emergency_contact\": \"+1987654321\",\n  \"medical_history\": \"No significant medical history\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            },
+            "description": "Register a new patient account. Returns patient_id which is needed for all subsequent requests."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Register Patient - Minimal Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Smith\",\n  \"email\": \"jane.smith@example.com\",\n  \"password\": \"secure123\",\n  \"confirm_password\": \"secure123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            },
+            "description": "Register with only required fields (first_name, last_name, email, password)"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Login Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            },
+            "description": "Login with email and password. Returns patient_id for subsequent requests. IMPORTANT: Save patient_id from response!"
+          },
+          "response": []
+        },
+        {
+          "name": "3b. Login Patient - Wrong Password (Test Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "login"
+              ]
+            },
+            "description": "Test error handling - should return 401 Unauthorized"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Patient Management",
+      "item": [
+        {
+          "name": "4. Get Patient Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Get patient details by ID. Replace 507f1f77bcf86cd799439011 with actual patient_id from login response"
+          },
+          "response": []
+        },
+        {
+          "name": "5. List All Patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/?skip=0&limit=10&active_only=true",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0",
+                  "description": "Number of records to skip"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Maximum records to return (1-100)"
+                },
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "description": "Show only active patients"
+                }
+              ]
+            },
+            "description": "List all patients with pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Update Patient Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+9876543210\",\n  \"address\": \"456 Oak Avenue, Los Angeles, CA 90001\",\n  \"medical_history\": \"Asthma, managed with inhaler\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/update/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "update",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Update patient profile. Only provided fields are updated. Replace ID with actual patient_id"
+          },
+          "response": []
+        },
+        {
+          "name": "6b. Update Patient - All Fields",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Jonathan\",\n  \"last_name\": \"Williams\",\n  \"email\": \"jonathan.williams@example.com\",\n  \"phone\": \"+1122334455\",\n  \"date_of_birth\": \"1990-06-20\",\n  \"gender\": \"Male\",\n  \"address\": \"789 Pine Street, Chicago, IL 60601\",\n  \"emergency_contact\": \"+1555666777\",\n  \"medical_history\": \"Diabetes Type 2\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/update/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "update",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Update all patient fields"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"old_password\": \"password123\",\n  \"new_password\": \"newpassword456\",\n  \"confirm_password\": \"newpassword456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/change-password/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "change-password",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Change patient password. All fields required."
+          },
+          "response": []
+        },
+        {
+          "name": "8. Delete Patient (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/softDelete/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "softDelete",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Soft delete patient (marks as inactive). Returns 204 No Content on success."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Analytics",
+      "item": [
+        {
+          "name": "9. Get Patient Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/dashboard/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "dashboard",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Get patient dashboard with overview info (next appointment, session counts, stats)"
+          },
+          "response": []
+        },
+        {
+          "name": "10. Get Patient Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/sessions/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "sessions",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Get all sessions for patient (upcoming and past) with emotion data"
+          },
+          "response": []
+        },
+        {
+          "name": "11. Get Patient Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/stats/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "stats",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "Get detailed account statistics (sessions count, emotions, doctors, etc.)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile & Search",
+      "item": [
+        {
+          "name": "12. Get Complete Patient Profile (★ RECOMMENDED)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/profile/507f1f77bcf86cd799439011",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "profile",
+                "507f1f77bcf86cd799439011"
+              ]
+            },
+            "description": "★ RECOMMENDED - Get complete patient profile with all data in one request: patient info, upcoming sessions, past sessions, assigned doctors, and account stats"
+          },
+          "response": []
+        },
+        {
+          "name": "13. Search Patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/search/?query=john&limit=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "search",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "john",
+                  "description": "Search by name or email (case-insensitive)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Maximum results (1-100)"
+                }
+              ]
+            },
+            "description": "Search patients by first name, last name, or email"
+          },
+          "response": []
+        },
+        {
+          "name": "13b. Search Patients by Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/search/?query=example.com&limit=50",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "search",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "example.com",
+                  "description": "Search by email domain"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "Search patients by email"
+          },
+          "response": []
+        },
+        {
+          "name": "14. Get Total Patient Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/stats/count",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "stats",
+                "count"
+              ]
+            },
+            "description": "Get total count of active patients in system"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Testing",
+      "item": [
+        {
+          "name": "Test: Duplicate Email Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Duplicate\",\n  \"last_name\": \"Email\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\",\n  \"confirm_password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            },
+            "description": "Should return 400 - Email already exists"
+          },
+          "response": []
+        },
+        {
+          "name": "Test: Password Mismatch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"confirm_password\": \"differentpassword\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/patients/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "register"
+              ]
+            },
+            "description": "Should return 400 - Passwords do not match"
+          },
+          "response": []
+        },
+        {
+          "name": "Test: Invalid Patient ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/invalid_id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "invalid_id"
+              ]
+            },
+            "description": "Should return 400 - Invalid ObjectId format"
+          },
+          "response": []
+        },
+        {
+          "name": "Test: Non-existent Patient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/patients/507f1f77bcf86cd799439999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "patients",
+                "507f1f77bcf86cd799439999"
+              ]
+            },
+            "description": "Should return 404 - Patient not found"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "patient_id",
+      "value": "507f1f77bcf86cd799439011",
+      "type": "string",
+      "description": "Replace with actual patient_id from login response"
+    }
+  ]
+}
