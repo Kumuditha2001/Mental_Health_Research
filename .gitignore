@@ -1,0 +1,45 @@
+# secrets
+.env
+**/.env
+
+# python
+venv/
+.venv/
+**/venv/
+**/.venv/
+student_forecast_env/
+__pycache__/
+*.pyc
+
+# node
+node_modules/
+
+# flutter / android
+Flutter/build/
+Flutter/.dart_tool/
+Flutter/.idea/
+Flutter/android/.gradle/
+Flutter/android/local.properties
+
+*.log
+# any virtualenv, any name
+*venv*/
+*_env/
+**/site-packages/
+*.pyd
+*.whl
+.env.*
+
+# training checkpoints
+Healt_Research_ML_Models/backend/app/models/checkpoints/
+Healt_Research_ML_Models/backend/app/models/checkpoints_new/
+ResearchBurnout/nlp_burnout_demo/
+
+# training checkpoints
+Healt_Research_ML_Models/backend/app/models/checkpoints/
+Healt_Research_ML_Models/backend/app/models/checkpoints_new/
+ResearchBurnout/nlp_burnout_demo/
+
+ResearchBurnout/burnout_text_classifier_ft/model.safetensors
+OnDeviceSummarization/backend/app/files/models_and_results/soft_voter_stack.pkl
+Healt_Research_ML_Models/backend/app/models/best_emotion_model_v3.pt

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Health Doctor Video Call</title>
+
+    <script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        #videos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .video {
+            width: 400px;
+            height: 300px;
+            background: black;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Doctor Video Call</h2>
+
+    <input id="channel" value="S202523" />
+
+    <br><br>
+
+    <button onclick="join()">Join</button>
+    <button onclick="toggleMic()">Mic ON/OFF</button>
+    <button onclick="toggleCamera()">Camera ON/OFF</button>
+    <button onclick="leave()">Leave</button>
+
+    <div id="videos">
+
+        <div>
+            <h3>Doctor</h3>
+            <div id="local" class="video"></div>
+        </div>
+
+        <div>
+            <h3>Patient</h3>
+            <div id="remote" class="video"></div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const appId =
+            "f84298e9180448cfb3d26e3ec61e49db";
+
+
+        /// USE YOUR REAL PC IP
+        const tokenServer =
+            "http://10.49.43.12:8000/token";
+
+
+        const client =
+            AgoraRTC.createClient({
+                mode: "rtc",
+                codec: "vp8"
+            });
+
+
+        let audioTrack;
+        let videoTrack;
+
+        let joined = false;
+
+
+
+        async function join() {
+
+            const channel =
+                document.getElementById("channel").value;
+
+
+            const res =
+                await fetch(
+                    `${tokenServer}?channel=${channel}`
+                );
+
+
+            const data =
+                await res.json();
+
+
+            await client.join(
+                appId,
+                channel,
+                data.token,
+                null
+            );
+
+
+            /// create mic
+            audioTrack =
+                await AgoraRTC.createMicrophoneAudioTrack();
+
+
+            /// create camera
+            videoTrack =
+                await AgoraRTC.createCameraVideoTrack();
+
+
+            /// show doctor camera
+            videoTrack.play("local");
+
+
+            /// publish both
+            await client.publish([
+                audioTrack,
+                videoTrack
+            ]);
+
+
+            /// listen for patient
+            client.on(
+                "user-published",
+                async (user, mediaType) => {
+
+                    await client.subscribe(
+                        user,
+                        mediaType
+                    );
+
+
+                    if (mediaType === "video") {
+
+                        user.videoTrack.play(
+                            "remote"
+                        );
+
+                    }
+
+
+                    if (mediaType === "audio") {
+
+                        user.audioTrack.play();
+
+                    }
+
+                });
+
+
+            client.on(
+                "user-unpublished",
+                () => {
+
+                    document.getElementById(
+                        "remote"
+                    ).innerHTML = "";
+
+                });
+
+
+            joined = true;
+
+        }
+
+
+
+        function toggleMic() {
+
+            if (!joined) return;
+
+            const muted =
+                audioTrack.muted;
+
+            audioTrack.setMuted(
+                !muted
+            );
+
+        }
+
+
+
+        function toggleCamera() {
+
+            if (!joined) return;
+
+            const muted =
+                videoTrack.muted;
+
+            videoTrack.setMuted(
+                !muted
+            );
+
+        }
+
+
+
+        async function leave() {
+
+            if (!joined) return;
+
+            await client.leave();
+
+            document.getElementById(
+                "local"
+            ).innerHTML = "";
+
+            document.getElementById(
+                "remote"
+            ).innerHTML = "";
+
+            joined = false;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
